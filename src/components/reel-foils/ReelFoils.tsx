@@ -362,7 +362,7 @@ export function ReelFoils({ autoplay = true, mode = "full", onReady }: { autopla
       });
       // Brush strokes keep going all reel long: her hands never leave the foils.
       tl.fromTo(q(".brush-hand"), { rotation: -4, x: -10, y: 0 }, { rotation: 5, x: 24, y: 30, duration: 0.55, yoyo: true, repeat: Math.floor(REEL_DURATION / 0.55) - 1, ease: "sine.inOut", ...ni }, 0);
-      tl.fromTo(q(".bokeh"), { y: 0 }, { y: -60, duration: REEL_DURATION, ease: "none", stagger: 0.4, ...ni }, 0);
+      tl.fromTo(q(".bokeh"), { y: 0 }, { y: -60, duration: REEL_DURATION, ease: "none", ...ni }, 0);
 
       /* ===== S1 0–3 · foils, phone on the stand buzzes ===== */
       scene("s1", 0, CUTS[1]);
