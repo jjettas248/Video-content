@@ -514,7 +514,7 @@ export function ReelFoils({ autoplay = true, mode = "full", onReady }: { autopla
   );
 
   const payPage = (
-    <div className="screen-pay absolute inset-0 flex flex-col font-ui" style={{ backgroundColor: "#f2f2f7" }}>
+    <div className="screen-pay absolute inset-0 z-[1] flex flex-col font-ui" style={{ backgroundColor: "#f2f2f7" }}>
       <StatusBar time="1:13" />
       <div className="mx-[24px] mt-[96px] flex h-[66px] items-center justify-center gap-[10px] rounded-[20px] text-[26px] font-medium" style={{ backgroundColor: "#dedde2", color: B.ink }}>
         <Lock size={22} /> {BOOKING.host}
@@ -564,7 +564,7 @@ export function ReelFoils({ autoplay = true, mode = "full", onReady }: { autopla
   );
 
   const confirmPage = (
-    <div className="screen-ok absolute inset-0 flex flex-col gap-[40px] px-[50px] pt-[170px] font-ui" style={{ backgroundColor: B.bg, color: B.ink }}>
+    <div className="screen-ok absolute inset-0 z-[2] flex flex-col gap-[40px] px-[50px] pt-[170px] font-ui" style={{ backgroundColor: B.bg, color: B.ink }}>
       <StatusBar time="1:14" />
       <div className="relative h-[130px] w-[130px]">
         <div className="ok-burst absolute inset-[-60px]">
