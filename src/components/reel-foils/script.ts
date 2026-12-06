@@ -13,9 +13,9 @@ export const CLIENT_TEXT = "hiii do u have a Thursday spot?? 🥹";
 /**
  * CLAIM CHECK (reply timer). The script says not to show a number of seconds until the reply
  * time has been measured in a real test. While this is null the timer shows a clearly marked
- * placeholder. Once measured, set it to the exact display string, e.g. "0:41".
+ * placeholder. Jay measured 3 seconds in a real test (2026-12-05).
  */
-export const MEASURED_REPLY_TIME: string | null = null;
+export const MEASURED_REPLY_TIME: string | null = "3 sec";
 export const REPLY_TIME_PLACEHOLDER = "[MEASURED TIME]";
 
 /**
@@ -31,8 +31,7 @@ export const AI_LINK_REPLY = "Got you for Thu 3:00 🤎 link below to lock it in
 /**
  * CLAIM CHECK (booking-link flow). The designs (client-side.jsx) show this path: the AI texts a
  * short link, the client opens pay.chairsideai.com in her browser, pays a deposit, and sees
- * "BOOKED · DEPOSIT RECEIVED". There is no separate "booking-link fallback" screen in the
- * designs, so the reel uses the deposit link. Edit these if the real flow differs.
+ * "BOOKED · DEPOSIT RECEIVED". Jay confirmed this booking link flow (2026-12-05).
  */
 export const BOOKING = {
   service: "Balayage refresh",

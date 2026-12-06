@@ -384,7 +384,8 @@ export function ReelFoils({ autoplay = true, mode = "full", onReady }: { autopla
       buzz(".s2-phone", 5.6);
       // timer stops when the reply lands
       tl.to(q(".timer .spin"), { autoAlpha: 0, duration: 0.15 }, 5.6);
-      tl.fromTo(q(".timer-val"), { autoAlpha: 0.6, scale: 1 }, { autoAlpha: 1, scale: 1.18, duration: 0.18, yoyo: true, repeat: 1, ease: "power2.out", transformOrigin: "0% 50%", ...ni }, 5.62);
+      tl.to(q(".timer-val"), { autoAlpha: 1, duration: 0.1 }, 5.62);
+      tl.fromTo(q(".timer-val"), { scale: 1 }, { scale: 1.18, duration: 0.18, yoyo: true, repeat: 1, ease: "power2.out", transformOrigin: "0% 50%", ...ni }, 5.62);
       tl.fromTo(q(".timer"), { boxShadow: "0 0 0 0px rgba(200,120,80,0)" }, { boxShadow: "0 0 0 18px rgba(200,120,80,0)", duration: 0.5, ...ni }, 5.62);
       msg(".s2-pick", 7.3);
       buzz(".s2-phone", 7.3);
