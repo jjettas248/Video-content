@@ -20,6 +20,7 @@ Other reels and the transparent overlay:
 
 ```bash
 REEL_URL=http://localhost:3000/render/the-1047-text REEL_OUT=out/the-1047-text.mp4 npm run render
+REEL_URL=http://localhost:3000/render/the-7am-cancel REEL_OUT=out/the-7am-cancel-text.mp4 npm run render
 REEL_URL=http://localhost:3000/render/the-1047-text/overlay REEL_OUT=out/the-1047-text-overlay.mov REEL_ALPHA=1 npm run render
 ```
 
@@ -32,5 +33,6 @@ The overlay is ProRes 4444 with alpha (graphics only) for laying over real foota
 - `src/components/reel/script.ts`: script lines, caption timing, cut points
 - `src/components/reel/Reel.tsx`: scenes and the GSAP timeline
 - `src/components/reel-1047/`: Script 1, "The 10:47pm text" (20s). Claim-check values (exact product reply text, approval-on-by-default flag) live in its `script.ts`. Preview at `/the-1047-text`.
+- `src/components/reel-7am/`: Script 5, "The 7am cancel text" (25s, screen recording). Claim-check notes for the cancel flow live in its `script.ts`. Preview at `/the-7am-cancel`.
 - `src/lib/gsap.ts`: the only place GSAP is imported and plugins are registered
 - Kokonut UI components: `npx shadcn@latest add @kokonutui/<name>`
