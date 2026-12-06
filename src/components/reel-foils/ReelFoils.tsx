@@ -470,7 +470,7 @@ export function ReelFoils({ autoplay = true, mode = "full", onReady }: { autopla
 
   /* ---------- the client's phone (S3) ---------- */
   const clientSms = (
-    <div className="absolute inset-0" style={{ backgroundColor: B.bg }}>
+    <div className="absolute inset-0 z-0" style={{ backgroundColor: B.bg }}>
       <StatusBar time="1:13" />
       <div className="absolute inset-x-0 top-[90px] flex flex-col items-center gap-[6px] border-b pb-[16px] font-ui" style={{ borderColor: B.ruleHard }}>
         <div className="absolute left-[30px] top-[10px]" style={{ color: LINK_BLUE }}>
