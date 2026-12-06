@@ -28,7 +28,7 @@ const duration = await page.evaluate(() => window.__reel.duration);
 const frames = Math.round(duration * FPS);
 
 const X264 = ["-c:v", "libx264", "-pix_fmt", "yuv420p", "-crf", "18", "-preset", "medium", "-movflags", "+faststart"];
-const PRORES = ["-c:v", "prores_ks", "-profile:v", "4444", "-pix_fmt", "yuva444p10le", "-alpha_bits", "16", "-vendor", "apl0"];
+const PRORES = ["-c:v", "prores_ks", "-profile:v", "4444", "-pix_fmt", "yuva444p10le", "-alpha_bits", "8", "-qscale:v", "8", "-vendor", "apl0"];
 const seek = (t) => page.evaluate((t) => void window.__reel.tl.time(t, false), t);
 
 if (!ALPHA) {
