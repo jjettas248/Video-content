@@ -1,12 +1,14 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type ComponentType } from "react";
 import { Pause, Play, RotateCcw } from "lucide-react";
 import { Reel, type ReelHandle } from "./Reel";
 import { REEL_HEIGHT, REEL_WIDTH } from "./script";
 
-/** Fits the 1080x1920 reel to the viewport and adds play / restart controls. */
-export function ReelPlayer() {
+type ReelComponent = ComponentType<{ onReady?: (h: ReelHandle) => void }>;
+
+/** Fits a 1080x1920 reel to the viewport and adds play / restart controls. Defaults to Reel 12. */
+export function ReelPlayer({ reel: ReelView = Reel }: { reel?: ReelComponent }) {
   const [scale, setScale] = useState(0.4);
   const [playing, setPlaying] = useState(true);
   const handle = useRef<ReelHandle | null>(null);
@@ -34,7 +36,7 @@ export function ReelPlayer() {
         style={{ width: REEL_WIDTH * scale, height: REEL_HEIGHT * scale }}
       >
         <div style={{ transform: `scale(${scale})`, transformOrigin: "top left" }}>
-          <Reel onReady={(h) => (handle.current = h)} />
+          <ReelView onReady={(h) => (handle.current = h)} />
         </div>
       </div>
       <div className="flex gap-2">
