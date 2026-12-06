@@ -333,7 +333,8 @@ export function ReelAfterHours({
       tl.fromTo(q(".s1-tip"), { rotation: 0 }, { rotation: (i: number) => [-3, 2.5, -1.5][i], duration: 0.5, ...ni }, 0.6);
       pop(".s1-dnd", 2.05);
       tl.fromTo(q(".s1-dnd .knob"), { x: 0 }, { x: 52, duration: 0.25, ease: "power2.inOut", ...ni }, 2.35);
-      tl.fromTo(q(".s1-dnd .track"), { backgroundColor: B.ruleHard }, { backgroundColor: B.copper, duration: 0.25, ...ni }, 2.35);
+      // Hex, not oklch: GSAP mis-interpolates oklch() colours (flashes neon red).
+      tl.fromTo(q(".s1-dnd .track"), { backgroundColor: "#5a524c" }, { backgroundColor: "#b0503c", duration: 0.25, ...ni }, 2.35);
       pulse(".s1-ost .w:last-child", 2.4, 1.12);
 
       /* ===== S2 3–12 · the 9pm text that waits till noon ===== */

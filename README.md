@@ -25,9 +25,10 @@ REEL_URL=http://localhost:3000/render/the-1047-text/overlay REEL_OUT=out/the-104
 
 The overlay is ProRes 4444 with alpha (graphics only) for laying over real footage.
 
-Script 6 ("Everyone says stop answering after hours", 35s) renders its overlay with a difference matte
-(each frame shot on black and on white, `scripts/matte.py` recovers alpha), because `omitBackground`
-hangs headless Chromium. It writes both a ProRes 4444 `.mov` and a VP9-alpha `.webm`:
+Script 6 ("Everyone says stop answering after hours", 35s) renders its overlay with the difference-matte
+renderer `scripts/render-matte.mjs` (shared with Script 7: each frame shot on black and on white,
+`scripts/matte.py` recovers alpha), because `omitBackground` hangs headless Chromium. It writes both a
+ProRes 4444 `.mov` and a VP9-alpha `.webm`:
 
 ```bash
 REEL_URL=http://localhost:3000/render/after-hours REEL_OUT=out/script-6-after-hours.mp4 npm run render
