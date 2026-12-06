@@ -23,7 +23,7 @@ REEL_URL=http://localhost:3000/render/the-1047-text REEL_OUT=out/the-1047-text.m
 REEL_URL=http://localhost:3000/render/the-1047-text/overlay REEL_OUT=out/the-1047-text-overlay.mov REEL_ALPHA=1 npm run render
 ```
 
-The overlay is ProRes 4444 with alpha (graphics only) for laying over real footage. Headless Chromium stalls on transparent screenshots of these scenes, so the alpha is pulled from a black/white difference matte.
+The overlay is ProRes 4444 with alpha (graphics only) for laying over real footage.
 
 `scripts/render.mjs` opens `/render` (the reel at 1080x1920, paused), steps the GSAP timeline frame by frame at 30 fps and pipes the frames to ffmpeg. It needs `ffmpeg` and Playwright's Chromium.
 

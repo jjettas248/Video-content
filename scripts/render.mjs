@@ -5,8 +5,9 @@
 // Other reels: REEL_URL=http://localhost:3000/render/the-1047-text REEL_OUT=out/the-1047-text.mp4
 // Transparent overlay (ProRes 4444 .mov): add REEL_ALPHA=1, REEL_OUT=out/<name>.mov and point
 // REEL_URL at an /overlay page.
+// Note: page.evaluate must not return the timeline (hence `void`); serializing it hangs the page.
 import { spawn } from "node:child_process";
-import { mkdirSync, rmSync } from "node:fs";
+import { mkdirSync } from "node:fs";
 import { createRequire } from "node:module";
 const { chromium } = createRequire(import.meta.url)("playwright");
 
@@ -41,41 +42,18 @@ if (!ALPHA) {
   ff.stdin.end();
   await new Promise((r) => ff.on("close", r));
 } else {
-  // Headless Chromium stalls when asked for transparent screenshots of this content
-  // (omitBackground), so the alpha is pulled with a difference matte instead: shoot every
-  // frame over black and over white; alpha = 1 - (white - black), colour = black / alpha.
-  const dir = "out/.matte";
-  rmSync(dir, { recursive: true, force: true });
-  mkdirSync(`${dir}/b`, { recursive: true });
-  mkdirSync(`${dir}/w`, { recursive: true });
-  await page.addStyleTag({ content: "html,body{background:var(--matte)!important}" });
-  const shoot = async (color, path) => {
-    await page.evaluate((c) => document.documentElement.style.setProperty("--matte", c), color);
-    await page.screenshot({ type: "png", path });
-  };
+  // PNG frames with a transparent page background -> ProRes 4444 with alpha.
+  const ff = spawn("ffmpeg", ["-y", "-f", "image2pipe", "-framerate", String(FPS), "-i", "-", ...PRORES, OUT], {
+    stdio: ["pipe", "ignore", "inherit"],
+  });
   for (let f = 0; f < frames; f++) {
     await seek(f / FPS);
-    const n = String(f).padStart(5, "0");
-    await shoot("#000", `${dir}/b/${n}.png`);
-    await shoot("#fff", `${dir}/w/${n}.png`);
+    const buf = await page.screenshot({ type: "png", omitBackground: true });
+    if (!ff.stdin.write(buf)) await new Promise((r) => ff.stdin.once("drain", r));
     if (f % 90 === 0) console.log(`frame ${f}/${frames}`);
   }
-  const graph = [
-    "[0]format=gbrp,split[b1][b2]",
-    "[1]format=gbrp[w]",
-    "[w][b1]blend=all_expr='clip(255-(A-B),0,255)',extractplanes=g,split[a1][a2]",
-    "[a1]format=gbrp[ag]",
-    "[b2][ag]blend=all_expr='if(gt(B,0),min(255,A*255/B),0)'[c]",
-    "[c][a2]alphamerge[v]",
-  ].join(";");
-  const ff = spawn(
-    "ffmpeg",
-    ["-y", "-framerate", String(FPS), "-i", `${dir}/b/%05d.png`, "-framerate", String(FPS), "-i", `${dir}/w/%05d.png`,
-      "-filter_complex", graph, "-map", "[v]", ...PRORES, OUT],
-    { stdio: ["ignore", "ignore", "inherit"] },
-  );
+  ff.stdin.end();
   await new Promise((r) => ff.on("close", r));
-  rmSync(dir, { recursive: true, force: true });
 }
 await browser.close();
 console.log("wrote", OUT);
