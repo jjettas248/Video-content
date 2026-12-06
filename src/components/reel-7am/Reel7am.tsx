@@ -14,6 +14,7 @@ import {
   CLIENT_STAMP,
   CLIENT_TEXT,
   CUTS,
+  DEPOSIT_KEPT,
   DRAFT_REPLY,
   OST,
   REEL_DURATION,
@@ -212,7 +213,7 @@ export function Reel7am({ autoplay = true, onReady }: { autoplay?: boolean; onRe
       const ni = { immediateRender: false };
 
       tl.set(q(".scene"), { autoAlpha: 0 }, 0);
-      tl.set(q(".ost, .w, .pop, .notif, .s2-in, .s2-card, .s2-sent, .s2-cal, .s3-row, .s3-log, .s3-stats"), { autoAlpha: 0 }, 0);
+      tl.set(q(".ost, .w, .pop, .notif, .s2-in, .s2-card, .s2-sent, .s2-cal, .s2-cal .deposit, .s3-row, .s3-log, .s3-stats"), { autoAlpha: 0 }, 0);
 
       /* ---------- helpers ---------- */
       const scene = (id: string, start: number, end: number) => {
@@ -285,6 +286,7 @@ export function Reel7am({ autoplay = true, onReady }: { autoplay?: boolean; onRe
       tl.fromTo(q(".s2-cal .sync svg"), { rotation: 0 }, { rotation: 360, duration: 0.7, ease: "power2.inOut", ...ni }, 10.9);
       tl.fromTo(q(".s2-cal .sync"), { autoAlpha: 0, x: -20 }, { autoAlpha: 1, x: 0, duration: 0.3, ...ni }, 10.9);
       pop(".s2-cal .open", 11.5);
+      tl.fromTo(q(".s2-cal .deposit"), { autoAlpha: 0, y: 30 }, { autoAlpha: 1, y: 0, duration: 0.4, ease: "back.out(1.6)", ...ni }, 11.9);
       tl.to(q(".s2 .phone"), { scale: 1.08, y: -110, transformOrigin: "50% 70%", duration: 1.2, ease: "power2.inOut" }, 11.4);
 
       /* ===== S3 13–21 · her morning view, the cancel already logged ===== */
@@ -428,6 +430,9 @@ export function Reel7am({ autoplay = true, onReady }: { autoplay?: boolean; onRe
                     </Tag>
                   </span>
                 </div>
+                <div className="deposit mt-[16px] flex items-center gap-[12px] rounded-[20px] px-[20px] py-[14px] text-[24px] font-semibold" style={{ backgroundColor: B.forestTint, color: B.forest }}>
+                  <Check size={26} strokeWidth={3} /> {DEPOSIT_KEPT}
+                </div>
               </div>
             </div>
 
@@ -467,7 +472,7 @@ export function Reel7am({ autoplay = true, onReady }: { autoplay?: boolean; onRe
                 <div className="draft-line mt-[8px] text-[33px] leading-[1.3]">{DRAFT_REPLY}</div>
               </div>
               <div className="draft-line mt-[18px] flex flex-wrap items-center gap-[12px] text-[23px]" style={{ color: B.inkSoft }}>
-                <Tag>ON APPROVE</Tag> cancels 10:00 in your calendar
+                <Tag>ON APPROVE</Tag> cancels 10:00 · keeps $50 deposit
               </div>
               <div className="relative mt-[26px] flex gap-[18px]">
                 <div className="approve relative grid h-[104px] flex-1 place-items-center overflow-hidden rounded-[26px] text-[36px] font-bold text-white" style={{ backgroundColor: B.ink }}>
@@ -494,7 +499,7 @@ export function Reel7am({ autoplay = true, onReady }: { autoplay?: boolean; onRe
                 <Words text={OST.approve} hl={["approve.", "new", "time."]} />
               </Ost>
               <Ost className="s2-c">
-                <Words text={OST.freed} hl={["10:00"]} />
+                <Words text={OST.freed} hl={["10:00", "deposit"]} />
               </Ost>
             </div>
           </div>
@@ -546,7 +551,7 @@ export function Reel7am({ autoplay = true, onReady }: { autoplay?: boolean; onRe
                             <Tag tone="open">FREED</Tag>
                           </div>
                           <div className="mt-[4px] text-[24px] leading-[1.3]" style={{ color: B.inkSoft }}>
-                            {CLIENT_NAME} cancelled by text · 7:02
+                            {CLIENT_NAME} cancelled by text · 7:02 · $50 deposit kept
                           </div>
                         </div>
                       </div>
@@ -571,7 +576,7 @@ export function Reel7am({ autoplay = true, onReady }: { autoplay?: boolean; onRe
               </div>
               <div className="mt-[10px] flex flex-col">
                 {[
-                  { n: CLIENT_NAME, t: "cancelled today 10:00 · offered Thu or Fri", k: "approved" as const, time: "7:03" },
+                  { n: CLIENT_NAME, t: "cancelled 10:00 · $50 deposit kept · offered Thu or Fri", k: "approved" as const, time: "7:03" },
                   { n: "Jess Lin", t: "prep reminder · confirmed", k: "auto" as const, time: "6:30" },
                 ].map((e) => (
                   <div key={e.n} className="s3-log flex items-center gap-[14px] border-b-2 border-dashed py-[18px] text-[25px]" style={{ borderColor: B.rule }}>

@@ -35,7 +35,7 @@ export const CLIENT_STAMP = "Sat 7:02 AM";
  * CLAIM CHECK: default scope is ask-first (autopilot is opt-in), so the reply waits for her
  * Approve as a "NEEDS YOU" card with the app's draft block. The app has no fixed reply; this
  * draft follows the app's own sample replies and rebook nudge (client-side.jsx: offers real
- * open times from her calendar). It does NOT mention the deposit (not confirmed for cancels).
+ * open times from her calendar). It shows the deposit being kept on the stylist's side (see DEPOSIT_KEPT).
  */
 export const APPROVAL_RULE = "ask-first · you approve before it sends";
 export const DRAFT_REPLY = "No worries at all Kayla 🤎 hope everything’s ok! Want a new time? I’ve got Thu 2:30 or Fri 4 open.";
@@ -47,13 +47,20 @@ export const SENT_STAMP = "7:03 AM · sent";
  */
 export const CAL_SYNC = "Cancelled · synced to your calendar";
 
+/**
+ * CLAIM CHECK (Jay chose to show this, 2026-12-06): deposit rules in v7.jsx: "$50 flat (color)",
+ * "Cancel + auto-refund: if client cancels >48h ahead"; client pay page (client-side.jsx):
+ * "Within 24h, deposit holds the chair." A 7:02am cancel for 10:00 is inside 24h, so it's kept.
+ */
+export const DEPOSIT_KEPT = "$50 deposit kept · cancelled inside 24h";
+
 export const OST = {
   // 0–3s, verbatim
   open: "7:02am. Her 10:00 just cancelled.",
   // 3–13s, ours, only what the product does
   drafts: "My AI drafts the reply in my voice.",
   approve: "I tap approve. It offers her a new time.",
-  freed: "Her 10:00 comes off my calendar.",
+  freed: "Her 10:00 opens up. The deposit stays.",
   // 13–25s, verbatim
   scramble: "No 7am scramble.",
   cta: "Link in bio",
