@@ -51,6 +51,7 @@ for (let f = 0; f < frames; f++) {
 }
 py.stdin.end();
 await new Promise((r) => py.on("close", r));
+ff.stdin.end(); // the parent still holds this pipe open; ffmpeg only finishes once it closes
 await new Promise((r) => (ff.exitCode !== null ? r() : ff.on("close", r)));
 await browser.close();
 console.log("wrote", `${OUT}.mov`);
