@@ -408,7 +408,7 @@ export function ReelFoils({ autoplay = true, mode = "full", onReady }: { autopla
       tl.fromTo(q(".screen-pay"), { autoAlpha: 0, yPercent: 100 }, { autoAlpha: 1, yPercent: 0, duration: 0.55, ease: "power3.out", ...ni }, 13.55);
       tl.fromTo(q(".screen-pay .row-in"), { autoAlpha: 0, y: 30 }, { autoAlpha: 1, y: 0, duration: 0.35, stagger: 0.1, ...ni }, 13.9);
       tap(".s3-tap2", 15.5);
-      tl.fromTo(q(".pay-btn"), { backgroundColor: "#000000" }, { backgroundColor: B.forest, duration: 0.2, ...ni }, 15.85);
+      tl.fromTo(q(".pay-btn"), { backgroundColor: "#000000" }, { backgroundColor: "#326234", duration: 0.2, ...ni }, 15.85);
       tl.fromTo(q(".pay-btn .lbl-a"), { autoAlpha: 1 }, { autoAlpha: 0, duration: 0.1, ...ni }, 15.85);
       tl.fromTo(q(".pay-btn .lbl-b"), { autoAlpha: 0, y: 14 }, { autoAlpha: 1, y: 0, duration: 0.25, ...ni }, 15.9);
       tl.fromTo(q(".screen-ok"), { autoAlpha: 0, scale: 1.04 }, { autoAlpha: 1, scale: 1, duration: 0.45, ...ni }, 16.5);
