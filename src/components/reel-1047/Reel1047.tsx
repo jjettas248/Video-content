@@ -40,7 +40,7 @@ const mono = "font-brandmono";
 /* ------------------------------------------------------------------ */
 
 /** Words split into spans so the timeline can reveal them one at a time. */
-function Words({ text, hl = [], hlColor = B.copperLight, italic = [] }: { text: string; hl?: string[]; hlColor?: string; italic?: string[] }) {
+export function Words({ text, hl = [], hlColor = B.copperLight, italic = [] }: { text: string; hl?: string[]; hlColor?: string; italic?: string[] }) {
   return (
     <>
       {text.split(" ").map((w, i) => {
@@ -60,7 +60,7 @@ function Words({ text, hl = [], hlColor = B.copperLight, italic = [] }: { text: 
 }
 
 /** On-screen text: bold type on an ink pill, readable over any footage. */
-function Ost({ children, className }: { children: ReactNode; className?: string }) {
+export function Ost({ children, className }: { children: ReactNode; className?: string }) {
   return (
     <div
       className={cn(
@@ -74,7 +74,7 @@ function Ost({ children, className }: { children: ReactNode; className?: string 
   );
 }
 
-function Scene({ id, children, className }: { id: string; children: ReactNode; className?: string }) {
+export function Scene({ id, children, className }: { id: string; children: ReactNode; className?: string }) {
   return (
     <div data-scene={id} className={cn("scene invisible absolute inset-0", className)}>
       {children}
@@ -83,7 +83,7 @@ function Scene({ id, children, className }: { id: string; children: ReactNode; c
 }
 
 /** The cHairsideAI app icon: copper gradient with italic c + roman H. */
-function AppIcon({ size = 64 }: { size?: number }) {
+export function AppIcon({ size = 64 }: { size?: number }) {
   return (
     <div
       className="relative grid shrink-0 place-items-center overflow-hidden"
@@ -106,7 +106,7 @@ function AppIcon({ size = 64 }: { size?: number }) {
 }
 
 /** The wordmark: italic c · roman HAIR in copper-deep · italic side · mono AI. */
-function Wordmark({ size = 80 }: { size?: number }) {
+export function Wordmark({ size = 80 }: { size?: number }) {
   return (
     <div className={cn("flex items-baseline leading-none", serif)} style={{ color: B.ink }}>
       <span className="italic" style={{ fontSize: size * 1.18 }}>
@@ -134,7 +134,7 @@ function Avatar({ size = 64 }: { size?: number }) {
   );
 }
 
-function InBubble({ children, className, stamp, dark }: { children: ReactNode; className?: string; stamp?: string; dark?: boolean }) {
+export function InBubble({ children, className, stamp, dark }: { children: ReactNode; className?: string; stamp?: string; dark?: boolean }) {
   return (
     <div className={cn("flex flex-col items-start gap-[8px]", className)}>
       <div
@@ -153,7 +153,7 @@ function InBubble({ children, className, stamp, dark }: { children: ReactNode; c
 }
 
 /** The app's AI-sent bubble: warm-soft fill, dashed copper border, "AI · SENT AS YOU". */
-function AiBubble({ children, className, stamp, dark }: { children: ReactNode; className?: string; stamp?: string; dark?: boolean }) {
+export function AiBubble({ children, className, stamp, dark }: { children: ReactNode; className?: string; stamp?: string; dark?: boolean }) {
   return (
     <div className={cn("flex flex-col items-end gap-[8px]", className)}>
       <div
@@ -174,7 +174,7 @@ function AiBubble({ children, className, stamp, dark }: { children: ReactNode; c
   );
 }
 
-function Typing({ className }: { className?: string }) {
+export function Typing({ className }: { className?: string }) {
   return (
     <div className={cn("typing flex justify-end", className)}>
       <div className="flex gap-[10px] rounded-[34px] rounded-br-[10px] border-[3px] border-dashed px-[30px] py-[24px]" style={{ backgroundColor: B.copperSoft, borderColor: B.copper }}>
@@ -232,7 +232,7 @@ function Notif({ className }: { className?: string }) {
 
 /* ---------- illustrated backgrounds (full mode only) ---------- */
 
-function NightRoom() {
+export function NightRoom() {
   return (
     <div className="absolute inset-0 bg-gradient-to-b from-[#1c1411] via-[#120d0b] to-[#0a0706]">
       <div className="absolute right-[90px] top-[180px] h-[520px] w-[360px] overflow-hidden rounded-[20px] border-[10px] border-[#241a16] bg-gradient-to-b from-[#2a1f2e] to-[#140f16]">
@@ -279,7 +279,7 @@ function Ceiling() {
   );
 }
 
-function Salon() {
+export function Salon() {
   return (
     <div className="absolute inset-0" style={{ background: `linear-gradient(180deg, ${B.bg} 0%, ${B.warm} 45%, oklch(0.88 0.05 50) 100%)` }}>
       <div className="rays absolute -left-[400px] -top-[500px] h-[1600px] w-[1600px] bg-[repeating-conic-gradient(from_0deg_at_50%_50%,rgba(255,255,255,.5)_0_6deg,transparent_6deg_16deg)] [mask-image:radial-gradient(circle,black_10%,transparent_65%)]" />

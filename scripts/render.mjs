@@ -4,10 +4,12 @@
 // Needs ffmpeg on PATH and Playwright's Chromium (npx playwright install chromium).
 // Other reels: REEL_URL=http://localhost:3000/render/the-1047-text REEL_OUT=out/the-1047-text.mp4
 // Transparent overlay (ProRes 4444 .mov): add REEL_ALPHA=1, REEL_OUT=out/<name>.mov and point
-// REEL_URL at an /overlay page.
+// REEL_URL at an /overlay page. Add REEL_WEBM=out/<name>.webm for a VP9 alpha .webm as well.
 // Note: page.evaluate must not return the timeline (hence `void`); serializing it hangs the page.
 import { spawn } from "node:child_process";
-import { mkdirSync } from "node:fs";
+import { mkdirSync, mkdtempSync, rmSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 import { createRequire } from "node:module";
 const { chromium } = createRequire(import.meta.url)("playwright");
 
@@ -42,18 +44,44 @@ if (!ALPHA) {
   ff.stdin.end();
   await new Promise((r) => ff.on("close", r));
 } else {
-  // PNG frames with a transparent page background -> ProRes 4444 with alpha.
-  const ff = spawn("ffmpeg", ["-y", "-f", "image2pipe", "-framerate", String(FPS), "-i", "-", ...PRORES, OUT], {
-    stdio: ["pipe", "ignore", "inherit"],
-  });
+  // Alpha via a difference matte. Headless Chromium can hang on omitBackground screenshots, so
+  // each frame is shot twice, over black and over white. alpha = 1 - (white - black), and the
+  // over-black frame is the colour premultiplied by alpha, so ffmpeg unpremultiplies it.
+  // Writes ProRes 4444 (REEL_OUT, .mov) and, with REEL_WEBM=<path>, a VP9 alpha .webm too.
+  const dir = mkdtempSync(join(tmpdir(), "reel-matte-"));
+  const setBg = (c) =>
+    page.evaluate((c) => {
+      document.documentElement.style.background = c;
+      document.body.style.background = c;
+    }, c);
+  const pad = (n) => String(n).padStart(5, "0");
   for (let f = 0; f < frames; f++) {
     await seek(f / FPS);
-    const buf = await page.screenshot({ type: "png", omitBackground: true });
-    if (!ff.stdin.write(buf)) await new Promise((r) => ff.stdin.once("drain", r));
+    await setBg("#000");
+    await page.screenshot({ type: "png", path: join(dir, `b${pad(f)}.png`) });
+    await setBg("#fff");
+    await page.screenshot({ type: "png", path: join(dir, `w${pad(f)}.png`) });
     if (f % 90 === 0) console.log(`frame ${f}/${frames}`);
   }
-  ff.stdin.end();
-  await new Promise((r) => ff.on("close", r));
+  const matte =
+    "[0:v]format=gbrp,split[b1][b2];[1:v]format=gbrp[w];" +
+    "[w][b1]blend=all_mode=difference,extractplanes=g,negate[a];" +
+    "[b2][a]alphamerge,unpremultiply=inplace=1";
+  const encode = (args) =>
+    new Promise((res, rej) => {
+      const ff = spawn(
+        "ffmpeg",
+        ["-y", "-framerate", String(FPS), "-i", join(dir, "b%05d.png"), "-framerate", String(FPS), "-i", join(dir, "w%05d.png"), "-filter_complex", matte, ...args],
+        { stdio: ["ignore", "ignore", "inherit"] },
+      );
+      ff.on("close", (code) => (code === 0 ? res() : rej(new Error(`ffmpeg exited ${code}`))));
+    });
+  await encode([...PRORES, OUT]);
+  if (process.env.REEL_WEBM) {
+    await encode(["-c:v", "libvpx-vp9", "-pix_fmt", "yuva420p", "-b:v", "0", "-crf", "30", "-row-mt", "1", "-auto-alt-ref", "0", process.env.REEL_WEBM]);
+    console.log("wrote", process.env.REEL_WEBM);
+  }
+  rmSync(dir, { recursive: true, force: true });
 }
 await browser.close();
 console.log("wrote", OUT);
