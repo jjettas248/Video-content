@@ -625,8 +625,15 @@ export function Reel1047({
         </Scene>
 
         {/* ---------------- S5 · 18–20 title card ---------------- */}
-        <Scene id="s5" className="bg-[radial-gradient(circle_at_50%_35%,#fbfaf7_0%,#f5f0e6_70%,#ece3d2_100%)]">
-          <div className="absolute inset-x-0 top-[470px] flex flex-col items-center px-[80px] text-center" style={{ color: B.ink }}>
+        {/* Full mode: full-frame end card. Overlay: a floating card, so the footage stays visible around it. */}
+        <Scene id="s5" className={full ? "bg-[radial-gradient(circle_at_50%_35%,#fbfaf7_0%,#f5f0e6_70%,#ece3d2_100%)]" : undefined}>
+          <div
+            className={cn(
+              "absolute flex flex-col items-center text-center",
+              full ? "inset-x-0 top-[470px] px-[80px]" : "inset-x-[50px] top-[380px] rounded-[64px] px-[40px] py-[90px] shadow-[0_40px_80px_rgba(15,14,12,.3)]",
+            )}
+            style={{ color: B.ink, backgroundColor: full ? undefined : "rgba(251,250,247,0.94)" }}
+          >
             <div className={cn("s5-title text-[150px] leading-[0.98] tracking-[-0.025em]", serif)}>
               <Words text={OST.title} hl={["reachable"]} hlColor={B.copperDeep} italic={["without", "being", "on", "call"]} />
             </div>
